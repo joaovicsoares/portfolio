@@ -1,117 +1,26 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
-    <title>João Victor Soares</title>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- TODO: Set the document title to the name of your application -->
+    <title>Lovable App</title>
+    <meta name="description" content="Lovable Generated Project" />
+    <meta name="author" content="Lovable" />
 
-</head>
-<body>
-    <!-- Header -->
-    <header>
-        <nav>
-            <div class="logo">João Victor Soares</div>
-            <ul class="nav-links">
-                <li><a href="#home">Início</a></li>
-                <li><a href="#about">Sobre</a></li>
-                <li><a href="#services">Serviços</a></li>
-                <li><a href="#contact">Contato</a></li>
-            </ul>
-        </nav>
-    </header>
+    <!-- TODO: Update og:title to match your application name -->
+    <meta property="og:title" content="Lovable App" />
+    <meta property="og:description" content="Lovable Generated Project" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <h1 class="fade-in" >Transformando Ideias em Realidade</h1>
-            <p class="fade-in animate-delay-1">Tecnologia aplicada para impulsionar o crescimento do seu negócio.</p>
-            <a href="#contact" class="cta-button fade-in animate-delay-2">Vamos Conversar</a>
-        </div>
-    </section>
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Lovable" />
+    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+  </head>
 
-    <!-- About Section -->
-    <section class="about" id="about">
-        <div class="container">
-            <h2 class="section-title fade-in">Sobre Mim</h2>
-            <div class="about-content">
-                <div class="about-image fade-in animate-delay-1">
-                    👨‍💻
-                </div>
-                <div class="about-text fade-in animate-delay-2">
-                    <p>
-Sou desenvolvedor de software, atuando profissionalmente em projetos reais. Tenho experiência com React, n8n, Python, PostgreSQL, SQL Server, MySQL, JavaScript, WordPress e GeneXus 18 para desenvolvimento low-code.
-Minha atuação envolve o desenvolvimento de aplicações web, automações, integrações e manipulação de dados, sempre com foco em eficiência, qualidade e escalabilidade. Sou adaptável a diferentes tecnologias, valorizo o aprendizado contínuo e aplico pensamento crítico para entregar soluções robustas e inovadoras.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Services Section -->
-    <section class="services" id="services">
-        <div class="container">
-            <h2 class="section-title fade-in">Meus Serviços</h2>
-            <div class="services-grid">
-                <div class="service-card fade-in animate-delay-1">
-                    <div class="service-icon">💻</div>
-                    <h3>Desenvolvimento Web</h3>
-                    <p>Criação de websites modernos, responsivos e otimizados para conversão.</p>
-                </div>
-                <div class="service-card fade-in animate-delay-2">
-                    <div class="service-icon">🤖</div>
-                    <h3>Automações</h3>
-                    <p>Criação de fluxos inteligentes para automatizar tarefas repetitivas, integrar sistemas e otimizar operações, reduzindo custos e aumentando eficiência</p>
-                </div>
-                <div class="service-card fade-in animate-delay-3">
-                    <div class="service-icon">🎨</div>
-                    <h3>UI/UX Design</h3>
-                    <p>Design de interfaces intuitivas e experiências de usuário memoráveis.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="contact" id="contact">
-        <div class="container">
-            <h2 class="section-title fade-in">Entre em Contato</h2>
-            <div class="contact-content">
-                <div class="formContainer">
-                    <form class="contact-form fade-in animate-delay-1">
-                        <input type="text" name="name" placeholder="Seu Nome" required>
-                        <input type="email" name="email" placeholder="Seu E-mail" required>
-                        <input type="text" name="subject" placeholder="Assunto">
-                        <textarea rows="5" name="message" placeholder="Sua Mensagem" required></textarea>
-                        <button type="submit" class="cta-button">Enviar Mensagem</button>
-                    </form>
-                    <div class="formMessage">
-                        <div class="loading hidden">Enviando...
-                            <div class="spinner hidden"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="contact-info fade-in animate-delay-2">
-                    <div class="contact-item">
-                        <div class="contact-icon">📧</div>
-                        <span>joaovictorsoares730@gmail.com</span>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">📱</div>
-                        <span>(47) 98482-6040</span>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">📍</div>
-                        <span>Brusque, SC</span>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">💼</div>
-                        <span><a class="linkedin" href="https://www.linkedin.com/in/jo%C3%A3o-victor-soares-2573352ba/" target="_blank">Linkedin</a></span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <script src="index.js"></script>
-</body>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
