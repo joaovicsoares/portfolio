@@ -2,8 +2,10 @@ import { ArrowRight, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const HeroSection = () => {
+  const { t } = useLanguage();
   return (
     <section id="home" className="relative flex min-h-screen items-center overflow-hidden pt-16">
       {/* Background decorations */}
@@ -25,17 +27,16 @@ const HeroSection = () => {
             className="mb-6 w-fit gap-2 rounded-full border-primary/30 bg-primary/5 px-4 py-1.5 text-primary"
           >
             <span className="h-2 w-2 animate-pulse-glow rounded-full bg-primary" />
-            Available for select projects
+            {t.hero.badge}
           </Badge>
 
           <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-            Crafting Scalable{" "}
-            <span className="text-gradient-cyan">Digital Solutions.</span>
+            {t.hero.title}{" "}
+            <span className="text-gradient-cyan">{t.hero.titleHighlight}</span>
           </h1>
 
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">
-            Full-stack engineer specializing in building performant, scalable systems 
-            with C#, TypeScript, and Python. Turning complex problems into elegant code.
+            {t.hero.description}
           </p>
 
           <div className="mt-8 flex flex-wrap gap-4">
@@ -45,7 +46,7 @@ const HeroSection = () => {
               className="gap-2 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 glow-cyan"
             >
               <a href="#projects">
-                Explore Projects
+                {t.hero.exploreProjects}
                 <ArrowRight size={16} />
               </a>
             </Button>
@@ -57,7 +58,7 @@ const HeroSection = () => {
             >
               <a href="#about">
                 <User size={16} />
-                About Me
+                {t.hero.aboutMe}
               </a>
             </Button>
           </div>

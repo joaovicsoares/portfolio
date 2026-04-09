@@ -1,13 +1,15 @@
 import { motion } from "framer-motion";
 import { Code2, Layers, Zap } from "lucide-react";
-
-const highlights = [
-  { icon: Code2, title: "Clean Code", desc: "Writing maintainable, well-tested code that scales." },
-  { icon: Layers, title: "Architecture", desc: "Designing robust systems with clean architecture patterns." },
-  { icon: Zap, title: "Performance", desc: "Optimizing for speed and efficiency at every layer." },
-];
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const AboutSection = () => {
+  const { t } = useLanguage();
+
+  const highlights = [
+    { icon: Code2, title: t.about.cleanCode.title, desc: t.about.cleanCode.desc },
+    { icon: Layers, title: t.about.architecture.title, desc: t.about.architecture.desc },
+    { icon: Zap, title: t.about.performance.title, desc: t.about.performance.desc },
+  ];
   return (
     <section id="about" className="py-24">
       <div className="mx-auto max-w-6xl px-6">
@@ -18,16 +20,13 @@ const AboutSection = () => {
           transition={{ duration: 0.6 }}
           className="mb-16"
         >
-          <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-primary">The Journey</p>
+          <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-primary">{t.about.sectionLabel}</p>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Building the future,{" "}
-            <span className="text-gradient-cyan">one commit at a time.</span>
+            {t.about.title}{" "}
+            <span className="text-gradient-cyan">{t.about.titleHighlight}</span>
           </h2>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            I'm João Victor Soares — a passionate developer focused on crafting scalable, 
-            performant applications. From backend APIs in C# to front-end experiences with 
-            React and TypeScript, I thrive on turning complex requirements into elegant solutions. 
-            I believe in clean architecture, continuous learning, and shipping software that makes a difference.
+            {t.about.description}
           </p>
         </motion.div>
 
