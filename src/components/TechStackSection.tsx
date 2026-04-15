@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const technologies = [
   { name: "C#", color: "hsl(270 60% 60%)" },
@@ -27,6 +28,8 @@ const codeSnippet = `class Architecture {
 }`;
 
 const TechStackSection = () => {
+  const { t } = useLanguage();
+
   return (
     <section id="skills" className="py-24">
       <div className="mx-auto max-w-6xl px-6">
@@ -37,9 +40,9 @@ const TechStackSection = () => {
           transition={{ duration: 0.6 }}
           className="mb-16"
         >
-          <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-primary">Skills</p>
+          <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-primary">{t.skills.sectionLabel}</p>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Tech <span className="text-gradient-cyan">Stack</span>
+            {t.skills.title} <span className="text-gradient-cyan">{t.skills.titleHighlight}</span>
           </h2>
         </motion.div>
 

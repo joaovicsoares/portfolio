@@ -1,33 +1,75 @@
 import { useState } from "react";
-import { Send, Github, Linkedin, Twitter, Mail } from "lucide-react";
+import { Send, Github, Linkedin, Mail, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { motion } from "framer-motion";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const socials = [
   { icon: Github, label: "GitHub", href: "https://github.com/joaovicsoares" },
-  { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com/in/joaovicsoares" },
-  { icon: Twitter, label: "Twitter/X", href: "https://x.com/joaovicsoares" },
-  { icon: Mail, label: "Email", href: "mailto:contact@joaovictor.dev" },
+  { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/joão-victor-soares-2573352ba" },
+  { icon: MessageCircle, label: "WhatsApp", href: "https://wa.me/5547984826040" },
+  { icon: Mail, label: "Email", href: "mailto:joaovictorsoares730@gmail.com" },
 ];
 
 const ContactSection = () => {
   const { toast } = useToast();
+  const { t } = useLanguage();
   const [sending, setSending] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSending(true);
-    setTimeout(() => {
-      setSending(false);
+
+    const formData = new FormData(e.currentTarget);
+    
+    // Adiciona a chave de acesso do Web3Forms
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+    
+    if (!accessKey) {
       toast({
-        title: "Message sent!",
-        description: "Thanks for reaching out. I'll get back to you soon.",
+        title: "Configuration Error",
+        description: "Web3Forms access key is not configured.",
+        variant: "destructive",
       });
-      (e.target as HTMLFormElement).reset();
-    }, 1000);
+      setSending(false);
+      return;
+    }
+    
+    formData.append("access_key", accessKey);
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        toast({
+          title: t.contact.toast.title,
+          description: t.contact.toast.description,
+        });
+        (e.target as HTMLFormElement).reset();
+      } else {
+        toast({
+          title: "Error",
+          description: data.message || "Something went wrong. Please try again.",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to send message. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -40,13 +82,13 @@ const ContactSection = () => {
           transition={{ duration: 0.6 }}
           className="mb-16 text-center"
         >
-          <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-primary">Get in Touch</p>
+          <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-primary">{t.contact.sectionLabel}</p>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Ready to build something{" "}
-            <span className="text-gradient-cyan">extraordinary?</span>
+            {t.contact.title}{" "}
+            <span className="text-gradient-cyan">{t.contact.titleHighlight}</span>
           </h2>
           <p className="mx-auto mt-4 max-w-md text-muted-foreground">
-            Whether you have a project idea or just want to connect, I'd love to hear from you.
+            {t.contact.description}
           </p>
         </motion.div>
 
@@ -61,18 +103,21 @@ const ContactSection = () => {
             className="flex flex-col gap-4"
           >
             <Input
-              placeholder="Your name"
+              name="name"
+              placeholder={t.contact.form.name}
               required
               className="rounded-lg border-border/50 bg-card/50 placeholder:text-muted-foreground/60 focus-visible:ring-primary"
             />
             <Input
+              name="email"
               type="email"
-              placeholder="Your email"
+              placeholder={t.contact.form.email}
               required
               className="rounded-lg border-border/50 bg-card/50 placeholder:text-muted-foreground/60 focus-visible:ring-primary"
             />
             <Textarea
-              placeholder="Your message..."
+              name="message"
+              placeholder={t.contact.form.message}
               required
               rows={5}
               className="rounded-lg border-border/50 bg-card/50 placeholder:text-muted-foreground/60 focus-visible:ring-primary"
@@ -83,7 +128,7 @@ const ContactSection = () => {
               className="gap-2 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 glow-cyan"
             >
               <Send size={16} />
-              {sending ? "Sending..." : "Let's Talk"}
+              {sending ? t.contact.form.sending : t.contact.form.submit}
             </Button>
           </motion.form>
 
@@ -96,7 +141,7 @@ const ContactSection = () => {
             className="flex flex-col justify-center gap-4"
           >
             <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-muted-foreground">
-              Or find me on
+              {t.contact.orFindMe}
             </p>
             {socials.map((social) => (
               <a

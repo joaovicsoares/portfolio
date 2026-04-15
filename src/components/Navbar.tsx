@@ -2,16 +2,19 @@ import { useState } from "react";
 import { Menu, X, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
-
-const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
-  { label: "Contact", href: "#contact" },
-];
+import { useLanguage } from "@/contexts/LanguageContext";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const { t } = useLanguage();
+
+  const navLinks = [
+    { label: t.nav.home, href: "#home" },
+    { label: t.nav.projects, href: "#projects" },
+    { label: t.nav.skills, href: "#skills" },
+    { label: t.nav.contact, href: "#contact" },
+  ];
 
   return (
     <motion.nav
@@ -37,9 +40,10 @@ const Navbar = () => {
               {link.label}
             </a>
           ))}
+          <LanguageSwitcher />
           <Button size="sm" className="gap-2 rounded-full bg-primary text-primary-foreground hover:bg-primary/90">
             <Download size={14} />
-            Resume
+            {t.nav.resume}
           </Button>
         </div>
 
@@ -74,10 +78,13 @@ const Navbar = () => {
                   {link.label}
                 </a>
               ))}
-              <Button size="sm" className="mt-2 w-fit gap-2 rounded-full bg-primary text-primary-foreground">
-                <Download size={14} />
-                Resume
-              </Button>
+              <div className="mt-2 flex items-center gap-2">
+                <LanguageSwitcher />
+                <Button size="sm" className="gap-2 rounded-full bg-primary text-primary-foreground">
+                  <Download size={14} />
+                  {t.nav.resume}
+                </Button>
+              </div>
             </div>
           </motion.div>
         )}

@@ -1,41 +1,43 @@
 import { ExternalLink, Github } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
-
-const projects = [
-  {
-    title: "Calendario",
-    description: "A calendar scheduling application built with C# for managing events and appointments efficiently.",
-    tags: ["C#", ".NET", "Calendar"],
-    github: "https://github.com/joaovicsoares/Calendario",
-  },
-  {
-    title: "SSO",
-    description: "Single Sign-On authentication system implementing secure, centralized identity management.",
-    tags: ["C#", ".NET", "Auth"],
-    github: "https://github.com/joaovicsoares/SSO",
-  },
-  {
-    title: "StalkerBot",
-    description: "An automation bot built with Python for monitoring and tracking activities across platforms.",
-    tags: ["Python", "Bot", "Automation"],
-    github: "https://github.com/joaovicsoares/StalkerBot",
-  },
-  {
-    title: "Task-Hub",
-    description: "A task management hub built with TypeScript for organizing and tracking development workflows.",
-    tags: ["TypeScript", "React", "Tasks"],
-    github: "https://github.com/joaovicsoares/Task-Hub",
-  },
-  {
-    title: "App-Financas",
-    description: "A personal finance application for tracking expenses, income, and financial goals.",
-    tags: ["TypeScript", "React", "Finance"],
-    github: "https://github.com/joaovicsoares/App-Financas",
-  },
-];
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const ProjectsSection = () => {
+  const { t } = useLanguage();
+
+  const projects = [
+    {
+      title: "Calendario",
+      description: t.projects.items.calendario.description,
+      tags: ["C#", ".NET", "Calendar"],
+      github: "https://github.com/joaovicsoares/Calendario",
+    },
+    {
+      title: "SSO",
+      description: t.projects.items.sso.description,
+      tags: ["C#", ".NET", "Auth"],
+      github: "https://github.com/joaovicsoares/SSO",
+    },
+    {
+      title: "StalkerBot",
+      description: t.projects.items.stalkerbot.description,
+      tags: ["Python", "Bot", "Automation"],
+      github: "https://github.com/joaovicsoares/StalkerBot",
+    },
+    {
+      title: "Task-Hub",
+      description: t.projects.items.taskhub.description,
+      tags: ["TypeScript", "React", "Tasks"],
+      github: "https://github.com/joaovicsoares/Task-Hub",
+    },
+    {
+      title: "App-Financas",
+      description: t.projects.items.financas.description,
+      tags: ["TypeScript", "React", "Finance"],
+      github: "https://github.com/joaovicsoares/App-Financas",
+    },
+  ];
   return (
     <section id="projects" className="py-24">
       <div className="mx-auto max-w-6xl px-6">
@@ -46,12 +48,12 @@ const ProjectsSection = () => {
           transition={{ duration: 0.6 }}
           className="mb-16"
         >
-          <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-primary">Portfolio</p>
+          <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-primary">{t.projects.sectionLabel}</p>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Featured <span className="text-gradient-cyan">Work</span>
+            {t.projects.title} <span className="text-gradient-cyan">{t.projects.titleHighlight}</span>
           </h2>
           <p className="mt-4 max-w-xl text-muted-foreground">
-            A selection of projects that showcase my skills across different technologies and domains.
+            {t.projects.description}
           </p>
         </motion.div>
 
