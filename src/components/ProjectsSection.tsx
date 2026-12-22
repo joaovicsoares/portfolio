@@ -1,110 +1,106 @@
-import { ExternalLink, Github } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { motion } from "framer-motion";
-import { useLanguage } from "@/contexts/LanguageContext";
+import { ArrowUpRight } from 'lucide-react'
+import { CONTACT_LINKS, FEATURED_PROJECTS } from '../data/portfolio'
+import { GitHubIcon } from './Icons'
+import { Reveal } from './Reveal'
 
-const ProjectsSection = () => {
-  const { t } = useLanguage();
-
-  const projects = [
-    {
-      title: "Calendario",
-      description: t.projects.items.calendario.description,
-      tags: ["C#", ".NET", "Calendar"],
-      github: "https://github.com/joaovicsoares/Calendario",
-    },
-    {
-      title: "SSO",
-      description: t.projects.items.sso.description,
-      tags: ["C#", ".NET", "Auth"],
-      github: "https://github.com/joaovicsoares/SSO",
-    },
-    {
-      title: "StalkerBot",
-      description: t.projects.items.stalkerbot.description,
-      tags: ["Python", "Bot", "Automation"],
-      github: "https://github.com/joaovicsoares/StalkerBot",
-    },
-    {
-      title: "Task-Hub",
-      description: t.projects.items.taskhub.description,
-      tags: ["TypeScript", "React", "Tasks"],
-      github: "https://github.com/joaovicsoares/Task-Hub",
-    },
-    {
-      title: "App-Financas",
-      description: t.projects.items.financas.description,
-      tags: ["TypeScript", "React", "Finance"],
-      github: "https://github.com/joaovicsoares/App-Financas",
-    },
-  ];
+export function ProjectsSection() {
   return (
-    <section id="projects" className="py-24">
-      <div className="mx-auto max-w-6xl px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-16"
-        >
-          <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-primary">{t.projects.sectionLabel}</p>
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            {t.projects.title} <span className="text-gradient-cyan">{t.projects.titleHighlight}</span>
-          </h2>
-          <p className="mt-4 max-w-xl text-muted-foreground">
-            {t.projects.description}
-          </p>
-        </motion.div>
+    <section id="projetos" aria-labelledby="heading-projetos" className="section-shell">
+      <div className="container-page">
+        <Reveal>
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <span className="section-index">03 // Projetos em destaque</span>
+              <h2 id="heading-projetos" className="heading-section mt-3">
+                Arquitetura aplicada em projetos reais.
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-[var(--color-ink-secondary)]">
+                Seleção de repositórios públicos demonstrando organização em camadas, APIs seguras, integração mobile e performance web.
+              </p>
+            </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project, i) => (
-            <motion.a
-              key={project.title}
-              href={project.github}
+            <a
+              id="projects-view-all-github"
+              href={CONTACT_LINKS.github}
               target="_blank"
               rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="group flex flex-col rounded-xl border border-border/50 bg-card/50 p-6 transition-all hover:border-primary/30 hover:bg-card hover:shadow-lg"
+              className="inline-flex items-center gap-1.5 self-start font-mono text-xs font-medium text-[var(--color-ink-secondary)] transition-colors hover:text-[var(--color-ink-primary)] sm:self-auto"
             >
-              {/* Project icon header */}
-              <div className="mb-4 flex items-center justify-between">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                  <Github size={20} />
+              <GitHubIcon className="h-3.5 w-3.5" />
+              <span>Ver todos no GitHub</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        </Reveal>
+
+        <div className="mt-10 grid gap-5 lg:grid-cols-3">
+          {FEATURED_PROJECTS.map((project, idx) => (
+            <Reveal key={project.id} delayMs={idx * 75}>
+              <article className="surface-card surface-card-interactive flex h-full flex-col justify-between p-6">
+                <div>
+                  <div className="flex items-center justify-between gap-3 border-b border-[var(--color-line-subtle)] pb-3.5">
+                    <span className="font-mono text-xs text-[var(--color-accent)]">
+                      {project.highlight}
+                    </span>
+                    <span className="font-mono text-xs text-[var(--color-ink-muted)]">
+                      0{idx + 1}
+                    </span>
+                  </div>
+
+                  <h3 className="heading-card mt-4 text-xl">{project.title}</h3>
+                  <p className="mt-1 text-xs font-medium text-[var(--color-ink-muted)]">
+                    {project.subtitle}
+                  </p>
+
+                  <p className="mt-4 text-sm leading-relaxed text-[var(--color-ink-secondary)]">
+                    {project.description}
+                  </p>
                 </div>
-                <ExternalLink
-                  size={16}
-                  className="text-muted-foreground transition-colors group-hover:text-primary"
-                />
-              </div>
 
-              <h3 className="mb-2 text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
-                {project.title}
-              </h3>
-              <p className="mb-4 flex-1 text-sm leading-relaxed text-muted-foreground">
-                {project.description}
-              </p>
-
-              <div className="flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <Badge
-                    key={tag}
-                    variant="outline"
-                    className="rounded-full border-border/50 bg-secondary/50 text-xs text-muted-foreground"
+                <div className="mt-6 pt-2">
+                  <ul
+                    aria-label={`Tecnologias utilizadas em ${project.title}`}
+                    className="flex flex-wrap gap-1.5"
                   >
-                    {tag}
-                  </Badge>
-                ))}
-              </div>
-            </motion.a>
+                    {project.stack.map((tech) => (
+                      <li key={tech} className="chip-tech">
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-[var(--color-line-subtle)] pt-4">
+                    <a
+                      id={`project-repo-${project.id}`}
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-ink-primary)] transition-colors hover:text-[var(--color-accent)]"
+                    >
+                      <GitHubIcon className="h-4 w-4" />
+                      <span>Repositório</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+
+                    {project.liveUrl && (
+                      <a
+                        id={`project-live-${project.id}`}
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-sm font-medium text-[var(--color-ink-secondary)] transition-colors hover:text-[var(--color-ink-primary)]"
+                      >
+                        <span>Ver online</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>
     </section>
-  );
-};
-
-export default ProjectsSection;
+  )
+}

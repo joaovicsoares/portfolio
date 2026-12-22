@@ -1,56 +1,63 @@
-import { motion } from "framer-motion";
-import { Code2, Layers, Zap } from "lucide-react";
-import { useLanguage } from "@/contexts/LanguageContext";
+import { ABOUT_HIGHLIGHTS } from '../data/portfolio'
+import { Reveal } from './Reveal'
 
-const AboutSection = () => {
-  const { t } = useLanguage();
-
-  const highlights = [
-    { icon: Code2, title: t.about.cleanCode.title, desc: t.about.cleanCode.desc },
-    { icon: Layers, title: t.about.architecture.title, desc: t.about.architecture.desc },
-    { icon: Zap, title: t.about.performance.title, desc: t.about.performance.desc },
-  ];
+export function AboutSection() {
   return (
-    <section id="about" className="py-24">
-      <div className="mx-auto max-w-6xl px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-16"
-        >
-          <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-primary">{t.about.sectionLabel}</p>
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            {t.about.title}{" "}
-            <span className="text-gradient-cyan">{t.about.titleHighlight}</span>
-          </h2>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            {t.about.description}
-          </p>
-        </motion.div>
+    <section id="sobre" aria-labelledby="heading-sobre" className="section-shell">
+      <div className="container-page">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <Reveal>
+              <span className="section-index">01 // Sobre mim</span>
+              <h2 id="heading-sobre" className="heading-section mt-3">
+                Engenharia focada em software que funciona em produção.
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                Código sustentável, contratos de API claros e entregas previsíveis para aplicações web reais.
+              </p>
+            </Reveal>
+          </div>
 
-        <div className="grid gap-6 sm:grid-cols-3">
-          {highlights.map((item, i) => (
-            <motion.div
-              key={item.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.15 }}
-              className="group rounded-xl border border-border/50 bg-card/50 p-6 transition-all hover:border-primary/30 hover:bg-card"
-            >
-              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary/20">
-                <item.icon size={20} />
+          <div className="lg:col-span-7">
+            <Reveal delayMs={80}>
+              <div className="space-y-4 text-[0.975rem] leading-relaxed text-[var(--color-ink-secondary)] sm:text-base">
+                <p>
+                  Atuo como desenvolvedor full stack desde 2025, construindo e mantendo{' '}
+                  <strong className="font-medium text-[var(--color-ink-primary)]">
+                    sistemas web em produção
+                  </strong>{' '}
+                  com foco em estabilidade, segurança e evolução contínua. Meu trabalho concentra-se na estrutura que sustenta o produto: APIs bem definidas, regras de negócio isoladas, banco de dados relacional consistente e interfaces objetivas.
+                </p>
+                <p>
+                  Trabalho com{' '}
+                  <strong className="font-medium text-[var(--color-ink-primary)]">
+                    C#/.NET, React, TypeScript e Node.js
+                  </strong>
+                  , organizando cada projeto em entregas por etapas para validar valor cedo e reduzir retrabalho. Recursos de automação e IA são integrados quando fazem sentido para otimizar rotinas do sistema — sempre como complemento à engenharia principal.
+                </p>
               </div>
-              <h3 className="mb-2 font-semibold text-foreground">{item.title}</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">{item.desc}</p>
-            </motion.div>
-          ))}
+            </Reveal>
+
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              {ABOUT_HIGHLIGHTS.map((item, idx) => (
+                <Reveal key={item.value} delayMs={120 + idx * 55}>
+                  <div className="surface-card h-full p-5">
+                    <span className="font-mono text-[0.7rem] uppercase tracking-wider text-[var(--color-accent)]">
+                      {item.label}
+                    </span>
+                    <h3 className="mt-1.5 text-base font-semibold tracking-tight text-[var(--color-ink-primary)]">
+                      {item.value}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-ink-secondary)]">
+                      {item.detail}
+                    </p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
-  );
-};
-
-export default AboutSection;
+  )
+}
