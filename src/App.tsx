@@ -1,30 +1,28 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { Toaster } from "@/components/ui/toaster";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { LanguageProvider } from "@/contexts/LanguageContext";
-import Index from "./pages/Index.tsx";
-import NotFound from "./pages/NotFound.tsx";
+import { AboutSection } from './components/AboutSection'
+import { ContactSection } from './components/ContactSection'
+import { Footer } from './components/Footer'
+import { HeroSection } from './components/HeroSection'
+import { Navbar } from './components/Navbar'
+import { ProcessSection } from './components/ProcessSection'
+import { ProjectsSection } from './components/ProjectsSection'
+import { StackSection } from './components/StackSection'
 
-const queryClient = new QueryClient();
+export function App() {
+  return (
+    <div className="relative min-h-screen text-[var(--color-ink-primary)]">
+      <div aria-hidden="true" className="noise-overlay" />
+      <Navbar />
+      <main id="conteudo-principal">
+        <HeroSection />
+        <AboutSection />
+        <StackSection />
+        <ProjectsSection />
+        <ProcessSection />
+        <ContactSection />
+      </main>
+      <Footer />
+    </div>
+  )
+}
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <LanguageProvider>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Index />} />
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </BrowserRouter>
-      </TooltipProvider>
-    </LanguageProvider>
-  </QueryClientProvider>
-);
-
-export default App;
+export default App

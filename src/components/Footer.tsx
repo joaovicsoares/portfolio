@@ -1,37 +1,36 @@
-import { Github, Linkedin, Mail, MessageCircle } from "lucide-react";
-import { useLanguage } from "@/contexts/LanguageContext";
+import { CONTACT_LINKS } from '../data/portfolio'
 
-const socials = [
-  { icon: Github, href: "https://github.com/joaovicsoares" },
-  { icon: Linkedin, href: "https://www.linkedin.com/in/joão-victor-soares-2573352ba" },
-  { icon: MessageCircle, href: "https://wa.me/5547984826040" },
-  { icon: Mail, href: "mailto:joaovictorsoares730@gmail.com" },
-];
+const CURRENT_YEAR = new Date().getFullYear()
 
-const Footer = () => {
-  const { t } = useLanguage();
+export function Footer() {
   return (
-    <footer className="border-t border-border/50 py-8">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-6 sm:flex-row sm:justify-between">
-        <p className="text-sm text-muted-foreground">
-          © {new Date().getFullYear()} João Victor Soares. {t.footer.rights}
+    <footer className="border-t border-[var(--color-line-subtle)] py-8">
+      <div className="container-page flex flex-col items-start justify-between gap-4 text-xs text-[var(--color-ink-muted)] sm:flex-row sm:items-center">
+        <p>
+          © {CURRENT_YEAR} João Victor Soares · Desenvolvedor Full Stack (.NET, React &amp; Node.js)
         </p>
-        <div className="flex gap-4">
-          {socials.map((s) => (
-            <a
-              key={s.href}
-              href={s.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground transition-colors hover:text-primary"
-            >
-              <s.icon size={18} />
-            </a>
-          ))}
+
+        <div className="flex items-center gap-5">
+          <a
+            id="footer-whatsapp-link"
+            href={CONTACT_LINKS.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors hover:text-[var(--color-ink-primary)]"
+          >
+            WhatsApp
+          </a>
+          <a
+            id="footer-github-link"
+            href={CONTACT_LINKS.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors hover:text-[var(--color-ink-primary)]"
+          >
+            GitHub
+          </a>
         </div>
       </div>
     </footer>
-  );
-};
-
-export default Footer;
+  )
+}
