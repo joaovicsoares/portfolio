@@ -1,164 +1,125 @@
 import { useState } from "react";
-import { Send, Github, Linkedin, Mail, MessageCircle } from "lucide-react";
+import { Github, Linkedin, Mail, Check, Copy, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { useToast } from "@/hooks/use-toast";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
-
-const socials = [
-  { icon: Github, label: "GitHub", href: "https://github.com/joaovicsoares" },
-  { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/joão-victor-soares-2573352ba" },
-  { icon: MessageCircle, label: "WhatsApp", href: "https://wa.me/5547984826040" },
-  { icon: Mail, label: "Email", href: "mailto:joaovictorsoares730@gmail.com" },
-];
+import { CONTACT_LINKS } from "@/lib/constants";
+import { WhatsAppIcon } from "@/components/icons/BrandIcons";
 
 const ContactSection = () => {
-  const { toast } = useToast();
-  const { t } = useLanguage();
-  const [sending, setSending] = useState(false);
+  const { t, language } = useLanguage();
+  const [copied, setCopied] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setSending(true);
+  const whatsappHref = language === "pt" ? CONTACT_LINKS.whatsappPt : CONTACT_LINKS.whatsappEn;
 
-    const formData = new FormData(e.currentTarget);
-    
-    // Adiciona a chave de acesso do Web3Forms
-    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
-    
-    if (!accessKey) {
-      toast({
-        title: "Configuration Error",
-        description: "Web3Forms access key is not configured.",
-        variant: "destructive",
-      });
-      setSending(false);
-      return;
-    }
-    
-    formData.append("access_key", accessKey);
-
+  const handleCopyEmail = async () => {
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        body: formData,
-      });
-
-      const data = await response.json();
-
-      if (data.success) {
-        toast({
-          title: t.contact.toast.title,
-          description: t.contact.toast.description,
-        });
-        (e.target as HTMLFormElement).reset();
-      } else {
-        toast({
-          title: "Error",
-          description: data.message || "Something went wrong. Please try again.",
-          variant: "destructive",
-        });
-      }
-    } catch (error) {
-      toast({
-        title: "Error",
-        description: "Failed to send message. Please try again.",
-        variant: "destructive",
-      });
-    } finally {
-      setSending(false);
+      await navigator.clipboard.writeText(CONTACT_LINKS.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      window.location.href = `mailto:${CONTACT_LINKS.email}`;
     }
   };
 
   return (
-    <section id="contact" className="py-24">
-      <div className="mx-auto max-w-6xl px-6">
+    <section id="contato" className="relative border-t border-border/40 py-20 sm:py-28">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-16 text-center"
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.55 }}
+          className="relative overflow-hidden rounded-3xl border border-border/75 bg-card/85 p-7 text-center shadow-2xl sm:p-12"
         >
-          <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-primary">{t.contact.sectionLabel}</p>
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            {t.contact.title}{" "}
-            <span className="text-gradient-cyan">{t.contact.titleHighlight}</span>
-          </h2>
-          <p className="mx-auto mt-4 max-w-md text-muted-foreground">
-            {t.contact.description}
-          </p>
-        </motion.div>
+          {/* Ambient glow inside CTA box */}
+          <div className="pointer-events-none absolute -top-24 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-primary/15 blur-[90px]" />
 
-        <div className="grid gap-12 lg:grid-cols-2">
-          {/* Contact form */}
-          <motion.form
-            onSubmit={handleSubmit}
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="flex flex-col gap-4"
-          >
-            <Input
-              name="name"
-              placeholder={t.contact.form.name}
-              required
-              className="rounded-lg border-border/50 bg-card/50 placeholder:text-muted-foreground/60 focus-visible:ring-primary"
-            />
-            <Input
-              name="email"
-              type="email"
-              placeholder={t.contact.form.email}
-              required
-              className="rounded-lg border-border/50 bg-card/50 placeholder:text-muted-foreground/60 focus-visible:ring-primary"
-            />
-            <Textarea
-              name="message"
-              placeholder={t.contact.form.message}
-              required
-              rows={5}
-              className="rounded-lg border-border/50 bg-card/50 placeholder:text-muted-foreground/60 focus-visible:ring-primary"
-            />
-            <Button
-              type="submit"
-              disabled={sending}
-              className="gap-2 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 glow-cyan"
-            >
-              <Send size={16} />
-              {sending ? t.contact.form.sending : t.contact.form.submit}
-            </Button>
-          </motion.form>
-
-          {/* Social links */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex flex-col justify-center gap-4"
-          >
-            <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-muted-foreground">
-              {t.contact.orFindMe}
+          <div className="relative">
+            <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-widest text-primary">
+              {t.contact.sectionLabel}
             </p>
-            {socials.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-4 rounded-xl border border-border/50 bg-card/50 p-4 transition-all hover:border-primary/30 hover:bg-card"
+            <h2 className="mx-auto max-w-xl text-2xl font-extrabold tracking-tight sm:text-4xl">
+              {t.contact.title}{" "}
+              <span className="text-gradient-cyan">{t.contact.titleHighlight}</span>
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+              {t.contact.description}
+            </p>
+
+            {/* Primary WhatsApp CTA */}
+            <div className="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+              <Button
+                asChild
+                size="lg"
+                className="h-12 w-full gap-2.5 rounded-full bg-emerald-500 px-8 text-sm font-semibold text-slate-950 transition-all hover:bg-emerald-400 glow-emerald sm:w-auto"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary/20">
-                  <social.icon size={20} />
-                </div>
-                <span className="font-medium text-foreground">{social.label}</span>
-              </a>
-            ))}
-          </motion.div>
-        </div>
+                <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
+                  <WhatsAppIcon className="h-5 w-5" />
+                  {t.contact.whatsappBtn}
+                </a>
+              </Button>
+
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="h-12 w-full gap-2 rounded-full border-border/80 bg-background/60 px-7 text-sm font-medium hover:border-primary/50 hover:bg-secondary sm:w-auto"
+              >
+                <a href={CONTACT_LINKS.github} target="_blank" rel="noopener noreferrer">
+                  <Github size={17} />
+                  {t.contact.githubBtn}
+                  <ArrowUpRight size={15} className="text-muted-foreground" />
+                </a>
+              </Button>
+            </div>
+
+            {/* Secondary Channels */}
+            <div className="mt-10 border-t border-border/60 pt-7">
+              <p className="mb-4 font-mono text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+                {t.contact.directChannels}
+              </p>
+
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <a
+                  href={`mailto:${CONTACT_LINKS.email}`}
+                  className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/50 px-4 py-2 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground sm:text-sm"
+                >
+                  <Mail size={15} className="text-primary" />
+                  <span>{CONTACT_LINKS.email}</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-secondary/50 px-3.5 py-2 text-xs font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-secondary"
+                >
+                  {copied ? (
+                    <>
+                      <Check size={14} className="text-emerald-400" />
+                      <span className="text-emerald-400">{t.contact.emailCopied}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy size={14} className="text-muted-foreground" />
+                      <span>{t.contact.copyEmail}</span>
+                    </>
+                  )}
+                </button>
+
+                <a
+                  href={CONTACT_LINKS.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/50 px-4 py-2 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground sm:text-sm"
+                >
+                  <Linkedin size={15} className="text-primary" />
+                  <span>LinkedIn</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -7,13 +7,15 @@ export const LanguageSwitcher = () => {
 
   return (
     <Button
+      type="button"
       variant="ghost"
       size="sm"
-      onClick={() => setLanguage(language === "en" ? "pt" : "en")}
-      className="gap-2 text-muted-foreground hover:text-primary"
+      onClick={() => setLanguage(language === "pt" ? "en" : "pt")}
+      className="h-8 gap-1.5 rounded-full px-2.5 font-mono text-xs text-muted-foreground hover:bg-secondary hover:text-foreground"
+      aria-label={language === "pt" ? "Switch language to English" : "Mudar idioma para Português"}
     >
-      <Globe size={16} />
-      <span className="text-sm font-medium">{language === "en" ? "PT" : "EN"}</span>
+      <Globe size={14} />
+      <span>{language === "pt" ? "EN" : "PT"}</span>
     </Button>
   );
 };
