@@ -2,7 +2,7 @@
 
 Site portfólio pessoal de página única desenvolvido em **React + Vite + TypeScript + Tailwind CSS**, com deploy na **Vercel**.
 
-- **Produção:** https://portfolio-sooty-iota-96.vercel.app
+- **Produção:** https://joao-victor-soares.vercel.app
 - **GitHub:** https://github.com/joaovicsoares
 
 ## Posicionamento & Estrutura
